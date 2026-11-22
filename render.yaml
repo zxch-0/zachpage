@@ -1,0 +1,41 @@
+# Render Blueprint — déploiement en un clic
+# Dashboard : New > Blueprint > sélectionne ce repo.
+databases:
+  - name: zachpage-db
+    databaseName: zachpage
+    user: zachpage
+    plan: free
+
+services:
+  - type: web
+    name: zachpage
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    # Les images sont stockées en base (bytea) : aucune configuration de disque.
+    # Le plan gratuit s'endort après 15 min d'inactivité (réveil ~30 s au 1er accès).
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zachpage-db
+          property: connectionString
+      - key: NODE_VERSION
+        value: 20.11.1
+      # Remplis ces 3 valeurs dans le dashboard Render (Environment)
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      # Ton ID Discord (clic droit sur ton profil > Copier l'identifiant)
+      - key: OWNER_DISCORD_ID
+        sync: false
+      # Optionnel : URL publique du site (https://xxx.onrender.com) — sinon déduite automatiquement
+      - key: APP_URL
+        sync: false
+      # Secret de signature des sessions — généré automatiquement si absent
+      - key: AUTH_SECRET
+        generateValue: true
