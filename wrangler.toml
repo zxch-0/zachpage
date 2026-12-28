@@ -1,0 +1,22 @@
+# Cloudflare Pages configuration for glitch.bio
+# See DEPLOYMENT.md for full instructions
+
+name = "glitch-bio"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database (uncomment after creating the database)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "glitch-bio-db"
+# database_id = "YOUR_DATABASE_ID"
+
+# KV Namespace for sessions/cache (uncomment after creating)
+# [[kv_namespaces]]
+# binding = "SESSIONS"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# R2 Bucket for file storage (uncomment after creating)
+# [[r2_buckets]]
+# binding = "STORAGE"
+# bucket_name = "glitch-bio-storage"
